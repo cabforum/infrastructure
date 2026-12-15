@@ -4,7 +4,6 @@ services:
     container_name: garage
     restart: unless-stopped
     command: ["/garage", "server", "--single-node"]
-    env_file: ./.env.sops
     environment:
       GARAGE_RPC_SECRET: ${GARAGE_RPC_SECRET}
       GARAGE_ADMIN_TOKEN: ${GARAGE_ADMIN_TOKEN}
