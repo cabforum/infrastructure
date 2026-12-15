@@ -1,0 +1,19 @@
+services:
+  garage:
+    image: dxflrs/garage:v2.6.0
+    container_name: garage
+    restart: unless-stopped
+    command: ["/garage", "server", "--single-node"]
+    environment:
+      GARAGE_RPC_SECRET: ${GARAGE_RPC_SECRET}
+      GARAGE_ADMIN_TOKEN: ${GARAGE_ADMIN_TOKEN}
+      GARAGE_METRICS_TOKEN: ${GARAGE_METRICS_TOKEN}
+    volumes:
+      - /data/n1/containers/garage/config/garage.toml:/etc/garage.toml
+      - /data/n2/garage-data:/var/lib/garage/data
+      - /data/n1/containers/garage/metadata:/var/lib/garage/meta
+    ports:
+      - "3900:3900"
+      - "3901:3901"
+      - "3902:3902"
+      - "3903:3903"
